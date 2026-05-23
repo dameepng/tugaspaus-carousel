@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas Paus — Carousel Generator</title>
+    <meta name="description" content="Generate premium Instagram carousel slides for @tugaspaus with AI.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=League+Spartan:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <span class="logo-mark">TP</span>
+            <h1>Carousel Studio</h1>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <!-- Sidebar: Controls -->
+        <aside class="sidebar">
+            <!-- AI Generator -->
+            <section class="sidebar-section ai-section">
+                <h2 class="section-title"><span class="accent-dot"></span>AI Generator</h2>
+                <p class="section-desc">Masukkan topik, biarkan Claude AI buat konten carousel Anda.</p>
+                <form id="ai-form">
+                    <div class="form-group">
+                        <label for="ai_topic">Topik</label>
+                        <input type="text" id="ai_topic" required placeholder="cth: Cara Lulus Skripsi Tepat Waktu">
+                    </div>
+                    <div class="form-group">
+                        <label for="ai_num_slides">Jumlah Slide</label>
+                        <select id="ai_num_slides">
+                            <option value="3">3 Slides</option>
+                            <option value="4" selected>4 Slides</option>
+                            <option value="5">5 Slides</option>
+                            <option value="6">6 Slides</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="ai-submit-btn" class="btn-primary ai-btn">
+                        <span class="btn-icon">✦</span> Generate Carousel
+                    </button>
+                </form>
+            </section>
+
+            <div class="sidebar-divider"><span>atau tambah manual</span></div>
+
+            <!-- Manual Slide Entry -->
+            <section class="sidebar-section">
+                <h2 class="section-title"><span class="accent-dot manual"></span>Tambah Slide</h2>
+                <form id="slide-form">
+                    <div class="form-row">
+                        <div class="form-group compact">
+                            <label for="slide_number">No.</label>
+                            <input type="number" id="slide_number" required min="1" placeholder="1">
+                        </div>
+                        <div class="form-group compact">
+                            <label for="background_color">Warna</label>
+                            <select id="background_color" required>
+                                <option value="blue">Blue</option>
+                                <option value="white">White</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="meta_category">Kategori</label>
+                        <input type="text" id="meta_category" required placeholder="cth: THE PROBLEM">
+                    </div>
+                    <div class="form-group">
+                        <label for="main_title">Judul Utama</label>
+                        <input type="text" id="main_title" required placeholder="cth: KODING TANPA RIBET">
+                    </div>
+                    <div class="form-group">
+                        <label for="sub_text">Deskripsi</label>
+                        <textarea id="sub_text" rows="2" placeholder="cth: Langkah mudah memulai..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-secondary">Tambah Slide</button>
+                </form>
+            </section>
+        </aside>
+
+        <!-- Main Canvas: Preview -->
+        <main class="canvas">
+            <div class="canvas-header">
+                <div class="canvas-header-left">
+                    <h2>Preview</h2>
+                    <span class="slide-count" id="slide-count">0 slides</span>
+                </div>
+                <button id="download-all-btn" class="btn-primary" style="display: none;">
+                    <span class="btn-icon">⬇</span> Download All (ZIP)
+                </button>
+            </div>
+            <div id="slides-container" class="carousel-track">
+                <div class="empty-state">
+                    <p>Belum ada slide. Generate dengan AI atau tambahkan secara manual.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Edit Slide Modal -->
+    <div id="edit-modal" class="modal-overlay" style="display:none;">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Edit Slide</h3>
+                <button id="modal-close-btn" class="modal-close">&times;</button>
+            </div>
+            <form id="edit-form">
+                <input type="hidden" id="edit_id">
+                <div class="form-row">
+                    <div class="form-group compact">
+                        <label for="edit_slide_number">No.</label>
+                        <input type="number" id="edit_slide_number" required min="1">
+                    </div>
+                    <div class="form-group compact">
+                        <label for="edit_background_color">Warna</label>
+                        <select id="edit_background_color" required>
+                            <option value="blue">Blue</option>
+                            <option value="white">White</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit_meta_category">Kategori</label>
+                    <input type="text" id="edit_meta_category" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit_main_title">Judul Utama</label>
+                    <input type="text" id="edit_main_title" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit_sub_text">Deskripsi</label>
+                    <textarea id="edit_sub_text" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="modal-cancel-btn" class="btn-secondary">Batal</button>
+                    <button type="submit" class="btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
