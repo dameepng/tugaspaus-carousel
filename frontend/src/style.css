@@ -620,3 +620,116 @@ header h1 {
     box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
 }
 
+/* ========================================
+   Responsive Media Queries for Tablet & Mobile
+   ======================================== */
+
+@media (max-width: 1024px) {
+    /* Stack app layout vertically on tablets */
+    .app-container {
+        flex-direction: column;
+        overflow: visible;
+    }
+
+    /* Convert sidebar into grid columns on tablet */
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+        padding: 24px;
+        overflow-y: visible;
+    }
+
+    .sidebar-divider {
+        display: none; /* Hide vertical separator since sections are adjacent */
+    }
+
+    .canvas {
+        overflow: visible;
+        padding: 24px;
+    }
+
+    /* Always display action buttons on touch devices (no hover needed) */
+    .slide-actions {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Stack forms vertically on mobile devices */
+    .sidebar {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 16px;
+    }
+
+    header {
+        padding: 12px 16px;
+    }
+
+    .canvas {
+        padding: 16px;
+    }
+
+    .canvas-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    #download-all-btn {
+        width: 100%; /* Easy touch target */
+    }
+
+    .carousel-track {
+        gap: 16px;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Scale slides fluidly for smaller mobile viewports */
+    .slide-card {
+        width: 290px;
+        min-width: 290px;
+        max-width: 290px;
+        padding: 24px;
+    }
+
+    .slide-cover .slide-main-title {
+        font-size: 28px;
+    }
+
+    .slide-main-title {
+        font-size: 24px;
+    }
+
+    .slide-sub-text {
+        font-size: 11.5px;
+        margin-top: 10px;
+    }
+
+    .slide-meta {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .slide-footer {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    /* Keep the modals looking great on mobile */
+    .modal-box {
+        padding: 20px 16px;
+        width: 95%;
+        margin: 10px;
+    }
+}
+
+
